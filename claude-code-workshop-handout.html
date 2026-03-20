@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Workshop — Quick Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a1a;
+    padding: 40px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  header {
+    border-bottom: 3px solid #1a1a1a;
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  header p {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .workflow-bar {
+    background: #1a1a1a;
+    color: #f5f4f0;
+    padding: 14px 20px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .workflow-bar .step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .workflow-bar .arrow {
+    color: #888;
+  }
+
+  .workflow-bar .highlight {
+    color: #f0c040;
+    font-weight: 600;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .tool-card {
+    background: white;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 16px;
+  }
+
+  .tool-card .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .tool-card .name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .tool-card .desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  section {
+    margin-bottom: 28px;
+  }
+
+  section h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  section h2 .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .badge-universal { background: #1a1a1a; color: white; }
+  .badge-mac { background: #0071e3; color: white; }
+  .badge-pc { background: #00a4ef; color: white; }
+
+  .checklist {
+    background: white;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .checklist-item:last-child {
+    border-bottom: none;
+  }
+
+  .checkbox {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ccc;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .checklist-item .item-content {
+    flex: 1;
+  }
+
+  .checklist-item .item-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .checklist-item .item-url {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #0071e3;
+  }
+
+  .checklist-item .item-note {
+    font-size: 11px;
+    color: #777;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .command-block {
+    background: white;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .command-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .command-row:last-child { border-bottom: none; }
+
+  .command-label {
+    font-size: 11px;
+    color: #888;
+    padding: 10px 14px;
+    min-width: 130px;
+    border-right: 1px solid #f0f0f0;
+    line-height: 1.4;
+  }
+
+  .command-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 10px 14px;
+    background: #fafafa;
+    color: #1a1a1a;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .warning-box {
+    background: #fff8e1;
+    border: 1.5px solid #f0c040;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #5a4500;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+
+  .warning-box strong {
+    font-weight: 600;
+  }
+
+  .project-box {
+    background: white;
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 28px 0;
+  }
+
+  @media print {
+    body { background: white; padding: 20px; }
+    .workflow-bar { background: #1a1a1a !important; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Claude Code Workshop — Quick Reference</h1>
+  <p>Keep this open during the session</p>
+</header>
+
+<div class="workflow-bar">
+  <span class="step"><span class="highlight">Claude AI</span></span>
+  <span class="arrow">→</span>
+  <span class="step">plan</span>
+  <span class="arrow">→</span>
+  <span class="step"><span class="highlight">Claude Code</span></span>
+  <span class="arrow">→</span>
+  <span class="step">build</span>
+  <span class="arrow">→</span>
+  <span class="step"><span class="highlight">GitHub</span></span>
+  <span class="arrow">→</span>
+  <span class="step"><span class="highlight">Vercel</span></span>
+  <span class="arrow">→</span>
+  <span class="step"><span class="highlight">🌐 Live URL</span></span>
+</div>
+
+<!-- Two tools -->
+<section>
+  <h2>The Two Tools</h2>
+  <div class="two-col">
+    <div class="tool-card">
+      <div class="label">Consultant</div>
+      <div class="name">Claude AI</div>
+      <div class="desc">Your planner and thinking partner. Use it to define what you're building before you build it. Open in your browser at claude.ai</div>
+    </div>
+    <div class="tool-card">
+      <div class="label">Builder</div>
+      <div class="name">Claude Code</div>
+      <div class="desc">Runs in your terminal. Takes your plan and builds it — writes code, creates files, connects to GitHub, deploys to Vercel.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Universal -->
+<section>
+  <h2><span class="badge badge-universal">Everyone</span> &nbsp;Install These First</h2>
+  <div class="checklist">
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Claude Pro</div>
+        <div class="item-url">claude.ai</div>
+        <div class="item-note">$20/month — required. Claude Code runs on top of this.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Node.js</div>
+        <div class="item-url">nodejs.org</div>
+        <div class="item-note">Download the LTS version. One click install, same on Mac and PC.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">GitHub Account</div>
+        <div class="item-url">github.com</div>
+        <div class="item-note">Free. Where your project files are stored.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Vercel Account</div>
+        <div class="item-url">vercel.com</div>
+        <div class="item-note">Free. Connect it to your GitHub account when signing up.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Mac specific -->
+<section>
+  <h2><span class="badge badge-mac">Mac</span> &nbsp;Open Your Terminal</h2>
+  <div class="checklist">
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Open Terminal</div>
+        <div class="item-note">Press <strong>⌘ + Space</strong>, type "Terminal", hit Enter. Or find it in Applications → Utilities → Terminal.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Install Claude Code</div>
+        <div class="item-note">Paste this into Terminal and hit Enter:</div>
+        <div class="item-url" style="margin-top:4px;">npm install -g @anthropic-ai/claude-code</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Authenticate</div>
+        <div class="item-note">Type <strong>claude</strong> and hit Enter. Follow the prompts to log in with your Claude Pro account.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PC specific -->
+<section>
+  <h2><span class="badge badge-pc">PC</span> &nbsp;Open PowerShell</h2>
+  <div class="checklist">
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Open PowerShell as Administrator</div>
+        <div class="item-note">Press <strong>Windows key</strong>, type "PowerShell", right-click it, select <strong>Run as Administrator</strong>. This is important — regular PowerShell may block installs.</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Install Claude Code</div>
+        <div class="item-note">Paste this into PowerShell and hit Enter:</div>
+        <div class="item-url" style="margin-top:4px;">npm install -g @anthropic-ai/claude-code</div>
+      </div>
+    </div>
+    <div class="checklist-item">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-title">Authenticate</div>
+        <div class="item-note">Type <strong>claude</strong> and hit Enter. Follow the prompts to log in with your Claude Pro account.</div>
+      </div>
+    </div>
+  </div>
+  <div class="warning-box">
+    <strong>If npm isn't recognized after installing Node.js:</strong> Close PowerShell completely and reopen it as Administrator. Sometimes Windows needs a restart to recognize new installs.
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Key commands -->
+<section>
+  <h2>Key Commands</h2>
+  <div class="command-block">
+    <div class="command-row">
+      <div class="command-label">Start a session</div>
+      <div class="command-code">claude</div>
+    </div>
+    <div class="command-row">
+      <div class="command-label">Give an instruction</div>
+      <div class="command-code">Just type in plain English and hit Enter</div>
+    </div>
+    <div class="command-row">
+      <div class="command-label">Exit</div>
+      <div class="command-code">/exit</div>
+    </div>
+    <div class="command-row">
+      <div class="command-label">See what's happening</div>
+      <div class="command-code">Watch the terminal — Claude Code shows its work</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Today's project -->
+<section>
+  <h2>Today's Project</h2>
+  <div class="project-box">
+    [ to be filled in at the start of class ]
+  </div>
+</section>
+
+</body>
+</html>
